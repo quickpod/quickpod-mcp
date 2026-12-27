@@ -3,11 +3,35 @@
 A remote [Model Context Protocol](https://modelcontextprotocol.io) server that lets an AI agent rent GPU and CPU machines on [QuickPod](https://www.quickpod.io): search offers, start a pod or a job from a template, read its log, reach its ports, and stop or destroy it. Every pod an agent creates has a stop limit, and the agent spends only within a daily budget you set.
 
 - **Endpoint:** `https://mcp.quickpod.io/mcp` (Streamable HTTP, hosted by QuickPod)
-- **What you need:** a QuickPod account with credit, and an **agent key** from the console
+- **What you need:** a QuickPod account with a verified e-mail address; credit in it to start pods (searching is free)
+- **Two ways to connect:** sign in from your client (OAuth, no key to copy), or paste an **agent key** from the console
 - **Source:** the server is the `mcp` command of the QuickPod CLI, [quickpod/quickpod-cli](https://github.com/quickpod/quickpod-cli) (`internal/mcp`, `internal/agenttools`)
 - **More:** [quickpod.io/ai-agents](https://www.quickpod.io/ai-agents)
 
-## Connect
+## Connect by signing in
+
+For clients that connect to remote MCP servers with a sign-in: Claude (web, desktop, mobile), ChatGPT, and others that support OAuth.
+
+1. In your client, add a connector / custom MCP server with the address `https://mcp.quickpod.io/mcp`. Leave client ID and secret empty; the client registers itself.
+2. Your browser opens the QuickPod console. Sign in if asked.
+3. The page **Connect an application to QuickPod** names the application and the account it will act for. Set the limits, or keep the suggested ones:
+   - the budget for 24 hours,
+   - how many pods may run at once,
+   - after how many minutes a pod stops by itself,
+   - after how many days the access ends.
+4. Press **Approve**. You are back in your client and the tools are there. **Cancel** connects nothing.
+
+What the approval does: it creates an agent key with exactly those limits, named after the application ("Claude (connected app)"), and hands it to the application as its access token. It is an agent key like any other, so everything under [Guardrails](#guardrails) holds for it.
+
+- **To end the access:** open **AI Agents** in the console and revoke the key. The application stops working at once.
+- **When the access ends by date:** connect again. There is no refresh token, so nothing renews itself behind your back.
+- **To change the limits:** revoke the key and connect again.
+
+For developers, the sign-in is OAuth 2.1 with the authorization code flow and PKCE (S256), dynamic client registration (RFC 7591) and token revocation (RFC 7009). The server announces it at `https://mcp.quickpod.io/.well-known/oauth-protected-resource` and `https://mcp.quickpod.io/.well-known/oauth-authorization-server`; a request without a key gets `401` with a `WWW-Authenticate` header that points there. Scopes: `pods:read`, `pods:write`.
+
+## Connect with an agent key
+
+For clients that take a header, such as Claude Code and Cursor.
 
 1. Sign in at [console.quickpod.io](https://console.quickpod.io) and open **AI Agents**.
 2. Create an agent key. You choose its budget for 24 hours, how many pods it may run at once, and when a pod stops by itself. The key starts with `qpk_` and is shown once.
@@ -69,7 +93,7 @@ The only setting is the agent key. Never put it in a URL; the server reads it fr
 | `quickpod_stop_pod` | Stop a pod, keeping its disk | Yes |
 | `quickpod_destroy_pod` | End the rental and delete the disk | Yes: deletes data |
 
-Every tool carries a title and the `readOnlyHint` / `destructiveHint` annotations.
+Every tool carries a title and annotations: the seven tools that change nothing have `readOnlyHint`, the five that change something have `destructiveHint`, so a client asks you before it calls them.
 
 ## Example prompts
 
@@ -93,7 +117,7 @@ You can revoke a key at any time on the AI Agents page; the agent holding it sto
 
 - Documentation: [quickpod.io/ai-agents](https://www.quickpod.io/ai-agents)
 - Questions and problems: [open an issue](https://github.com/quickpod/quickpod-mcp/issues) or write to help@quickpod.io
-- Privacy policy and terms: [quickpod.io](https://www.quickpod.io)
+- [Privacy policy](https://www.quickpod.io/privacy) and [terms](https://www.quickpod.io/terms)
 
 ## Licence
 
