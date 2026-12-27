@@ -1,0 +1,10 @@
+{
+  "name": "quickpod-mcp",
+  "version": "0.6.5",
+  "description": "Rent GPU and CPU machines on demand: search offers, start a pod, read its logs and stop it, within a budget you set when you sign in.",
+  "mcpServers": {
+    "quickpod": {
+      "httpUrl": "https://mcp.quickpod.io/mcp"
+    }
+  }
+}

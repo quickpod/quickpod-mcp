@@ -39,6 +39,14 @@ What the approval does: it creates an agent key with exactly those limits, named
 
 For developers, the sign-in is OAuth 2.1 with the authorization code flow and PKCE (S256), dynamic client registration (RFC 7591) and token revocation (RFC 7009). The server announces it at `https://mcp.quickpod.io/.well-known/oauth-protected-resource` and `https://mcp.quickpod.io/.well-known/oauth-authorization-server`; a request without a key gets `401` with a `WWW-Authenticate` header that points there. Scopes: `pods:read`, `pods:write`.
 
+### Gemini CLI
+
+```bash
+gemini extensions install https://github.com/quickpod/quickpod-mcp
+```
+
+Gemini CLI opens the QuickPod sign-in page the first time a QuickPod tool is used.
+
 ## Connect with an agent key
 
 For clients that take a header, such as Claude Code and Cursor.
