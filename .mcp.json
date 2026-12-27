@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "quickpod": {
+      "type": "http",
+      "url": "https://mcp.quickpod.io/mcp",
+      "headers": {
+        "Authorization": "Bearer ${QUICKPOD_AGENT_KEY}"
+      }
+    }
+  }
+}

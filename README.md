@@ -19,6 +19,14 @@ A remote [Model Context Protocol](https://modelcontextprotocol.io) server that l
 claude mcp add --transport http quickpod https://mcp.quickpod.io/mcp --header "Authorization: Bearer qpk_YOUR_AGENT_KEY"
 ```
 
+**From this repository's `.mcp.json`** (Claude Code reads it when you work in a folder that has it)
+
+```bash
+export QUICKPOD_AGENT_KEY=qpk_YOUR_AGENT_KEY
+```
+
+The file names the endpoint and takes the key from the environment variable `QUICKPOD_AGENT_KEY`, so no key is ever written into a file.
+
 **Clients configured by file** (Cursor, Claude Desktop with remote servers, and others)
 
 ```json
