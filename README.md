@@ -21,6 +21,16 @@ For clients that connect to remote MCP servers with a sign-in: Claude (web, desk
    - after how many days the access ends.
 4. Press **Approve**. You are back in your client and the tools are there. **Cancel** connects nothing.
 
+**Cursor:** [Add QuickPod to Cursor](https://cursor.com/en/install-mcp?name=quickpod&config=eyJ1cmwiOiJodHRwczovL21jcC5xdWlja3BvZC5pby9tY3AifQ%3D%3D) opens Cursor with the server filled in; the sign-in follows when Cursor connects. By hand, the same entry in `mcp.json` is:
+
+```json
+{
+  "mcpServers": {
+    "quickpod": { "url": "https://mcp.quickpod.io/mcp" }
+  }
+}
+```
+
 What the approval does: it creates an agent key with exactly those limits, named after the application ("Claude (connected app)"), and hands it to the application as its access token. It is an agent key like any other, so everything under [Guardrails](#guardrails) holds for it.
 
 - **To end the access:** open **AI Agents** in the console and revoke the key. The application stops working at once.
