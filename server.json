@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.quickpod/mcp",
+  "title": "QuickPod",
+  "description": "Rent GPU and CPU machines on demand: search offers, start pods, read logs, stop, within a budget.",
+  "version": "0.6.5",
+  "websiteUrl": "https://www.quickpod.io/ai-agents",
+  "repository": {
+    "url": "https://github.com/quickpod/quickpod-mcp",
+    "source": "github"
+  },
+  "icons": [
+    { "src": "https://www.quickpod.io/quickpod.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://mcp.quickpod.io/mcp" }
+  ]
+}
